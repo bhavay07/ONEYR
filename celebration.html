@@ -144,6 +144,94 @@
             letter-spacing: 1px;
         }
 
+        /* Love Message Section */
+        .love-message-section {
+            max-width: 800px;
+            margin: 40px auto 60px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px) rotate(0deg);
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .love-message {
+            background: rgba(15, 15, 25, 0.8);
+            backdrop-filter: blur(40px) saturate(180%);
+            border-radius: 35px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(255, 105, 180, 0.15);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.05),
+                transparent
+            );
+            animation: shimmer 4s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .love-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: #ff69b4;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .love-text {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #d0d0e8;
+            position: relative;
+        }
+
+        .love-text p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: #ff69b4;
+            margin-top: 30px;
+        }
+
         /* Photo Gallery Grid */
         .photo-gallery {
             max-width: 1400px;
@@ -161,48 +249,14 @@
             animation: fadeInUp 0.8s ease-out backwards;
         }
 
-        .photo-card:nth-child(1) { 
-            animation-delay: 0.1s; 
-            transform: rotate(-2deg);
-        }
-        .photo-card:nth-child(2) { 
-            animation-delay: 0.2s; 
-            transform: rotate(1.5deg);
-        }
-        .photo-card:nth-child(3) { 
-            animation-delay: 0.3s; 
-            transform: rotate(-1deg);
-        }
-        .photo-card:nth-child(4) { 
-            animation-delay: 0.4s; 
-            transform: rotate(2deg);
-        }
-        .photo-card:nth-child(5) { 
-            animation-delay: 0.5s; 
-            transform: rotate(-1.5deg);
-        }
-        .photo-card:nth-child(6) { 
-            animation-delay: 0.6s; 
-            transform: rotate(1deg);
-        }
-        .photo-card:nth-child(7) { 
-            animation-delay: 0.7s; 
-            transform: rotate(-2.5deg);
-        }
-        .photo-card:nth-child(8) { 
-            animation-delay: 0.8s; 
-            transform: rotate(1.5deg);
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(60px) rotate(0deg);
-            }
-            to {
-                opacity: 1;
-            }
-        }
+        .photo-card:nth-child(1) { animation-delay: 0.1s; transform: rotate(-2deg); }
+        .photo-card:nth-child(2) { animation-delay: 0.2s; transform: rotate(1.5deg); }
+        .photo-card:nth-child(3) { animation-delay: 0.3s; transform: rotate(-1deg); }
+        .photo-card:nth-child(4) { animation-delay: 0.4s; transform: rotate(2deg); }
+        .photo-card:nth-child(5) { animation-delay: 0.5s; transform: rotate(-1.5deg); }
+        .photo-card:nth-child(6) { animation-delay: 0.6s; transform: rotate(1deg); }
+        .photo-card:nth-child(7) { animation-delay: 0.7s; transform: rotate(-2.5deg); }
+        .photo-card:nth-child(8) { animation-delay: 0.8s; transform: rotate(1.5deg); }
 
         .photo-card:hover {
             transform: translateY(-20px) rotate(0deg) scale(1.05) !important;
@@ -298,29 +352,29 @@
             font-style: italic;
         }
 
-        /* Love Message Section */
-        .love-message-section {
-            max-width: 800px;
-            margin: 40px auto 60px;
+        /* Filmy Closing Section */
+        .closing-section {
+            max-width: 900px;
+            margin: 80px auto 60px;
             padding: 0 20px;
-            animation: fadeInUp 1s ease-out 0.5s backwards;
+            animation: fadeInUp 1.2s ease-out 1s backwards;
         }
 
-        .love-message {
-            background: rgba(15, 15, 25, 0.8);
-            backdrop-filter: blur(40px) saturate(180%);
-            border-radius: 35px;
-            padding: 50px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .closing-content {
+            background: rgba(15, 15, 25, 0.6);
+            backdrop-filter: blur(30px) saturate(150%);
+            border-radius: 40px;
+            padding: 60px 50px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             box-shadow: 
-                0 25px 60px rgba(0, 0, 0, 0.5),
-                0 0 100px rgba(255, 105, 180, 0.15);
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                0 0 100px rgba(255, 105, 180, 0.1);
             text-align: center;
             position: relative;
             overflow: hidden;
         }
 
-        .love-message::before {
+        .closing-content::before {
             content: '';
             position: absolute;
             top: 0;
@@ -330,50 +384,63 @@
             background: linear-gradient(
                 90deg,
                 transparent,
-                rgba(255, 255, 255, 0.05),
+                rgba(255, 255, 255, 0.04),
                 transparent
             );
-            animation: shimmer 4s infinite;
+            animation: shimmer 5s infinite;
         }
 
-        @keyframes shimmer {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-
-        .love-title {
-            font-family: 'Cormorant Garamond', serif;
+        .closing-hearts {
             font-size: 2.5rem;
-            color: #ff69b4;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
+            animation: float-heart 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.5));
+        }
+
+        .filmy-line {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            line-height: 2.2;
+            color: #e0e0f0;
+            font-style: italic;
             position: relative;
+            margin-bottom: 30px;
         }
 
-        .love-text {
-            font-size: 1.2rem;
-            line-height: 2;
-            color: #d0d0e8;
-            position: relative;
-        }
-
-        .love-text p {
-            margin-bottom: 20px;
-        }
-
-        .highlight {
-            background: linear-gradient(135deg, #ffd700, #ffaa00);
+        .highlight-text {
+            background: linear-gradient(135deg, #ffd700 0%, #ffb6c1 50%, #ff69b4 100%);
+            background-size: 200% 200%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            animation: gradient-shift 3s ease infinite;
             font-weight: 600;
+            font-size: 1.6rem;
+            display: inline-block;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
         }
 
-        .signature {
+        .romantic-ending {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #ff69b4, #a855f7, #ffd700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease infinite;
+            font-weight: 600;
+            display: inline-block;
+            filter: drop-shadow(0 0 25px rgba(255, 105, 180, 0.4));
+        }
+
+        .to-be-continued {
             font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: #b0b0d0;
             font-style: italic;
-            font-size: 1.5rem;
-            color: #ff69b4;
-            margin-top: 30px;
+            margin-top: 25px;
+            letter-spacing: 2px;
+            opacity: 0.8;
         }
 
         /* Music Player */
@@ -553,6 +620,27 @@
                 width: 80px;
                 height: 25px;
             }
+
+            .closing-content {
+                padding: 40px 30px;
+            }
+
+            .filmy-line {
+                font-size: 1.2rem;
+                line-height: 2;
+            }
+
+            .highlight-text {
+                font-size: 1.3rem;
+            }
+
+            .romantic-ending {
+                font-size: 1.5rem;
+            }
+
+            .closing-hearts {
+                font-size: 2rem;
+            }
         }
 
         @media (max-width: 480px) {
@@ -567,6 +655,22 @@
 
             .subtitle {
                 font-size: 1.1rem;
+            }
+
+            .closing-content {
+                padding: 35px 25px;
+            }
+
+            .filmy-line {
+                font-size: 1.1rem;
+            }
+
+            .highlight-text {
+                font-size: 1.2rem;
+            }
+
+            .romantic-ending {
+                font-size: 1.3rem;
             }
         }
     </style>
@@ -596,57 +700,25 @@
             <div class="love-message">
                 <h2 class="love-title">💌 To My Bbg 💌</h2>
                 <div class="love-text">
-                    <p>
-Before you walked into my life, the world felt ordinary,
-days passed, nights slept, moments existed.
-But then you came 
-and suddenly, everything began to feel.
+                    <p>Before you walked into my life, the world felt ordinary, days passed, nights slept, moments existed. But then you came and suddenly, everything began to feel.</p>
+                    
+                    <p>You changed the way I smile, the way I dream, the way my heart beats when I hear your name. You didn't just enter my life, you became my life.</p>
+                    
+                    <p>Your presence feels like home — safe, warm, and endlessly comforting. When I'm with you, the chaos of the world goes silent, and all I hear is my heart whispering, "This is where I belong."</p>
 
-You changed the way I smile,
-the way I dream,
-the way my heart beats when I hear your name.
-You didn’t just enter my life,
-you became my life.
+                    <p>I love the way your laughter heals parts of me I didn't even know were broken. I love how your eyes hold galaxies of kindness, and how your smile makes even my darkest days feel lighter. You are poetry written in human form, a miracle I get to love every single day.</p>
 
-Your presence feels like home 
-safe, warm, and endlessly comforting.
-When I’m with you, the chaos of the world goes silent,
-and all I hear is my heart whispering,
-“This is where i belong.”
+                    <p>Loving you isn't something I try to do — it happens effortlessly, naturally, endlessly. Every heartbeat of mine knows your name, every prayer of mine asks for your happiness, every future I imagine has you in it.</p>
 
-I love the way your laughter heals parts of me
-I didn’t even know were broken.
-I love how your eyes hold galaxies of kindness,
-and how your smile makes even my darkest days feel lighter.
-You are poetry written in human form,
-a miracle I get to love every single day.
+                    <p>If I had a thousand lifetimes, I would choose you in every one of them. If love had a definition, it would look like your smile, sound like your laugh, and feel like your hand in mine.</p>
 
-Loving you isn’t something I try to do 
-it happens effortlessly, naturally, endlessly.
-Every heartbeat of mine knows your name,
-every prayer of mine asks for your happiness,
-every future I imagine has you in it.
+                    <p>I am just an idiot who somehow got blessed by god to love, the most incredible person in the universe.</p>
 
-If I had a thousand lifetimes,
-I would choose you in every one of them.
-If love had a definition,
-it would look like your smile,
-sound like your laugh,
-and feel like your hand in mine.
+                    <p>Thank you for existing. Thank you for loving me. Thank you for being you.</p>
 
-I am just a idiot who somehow got blessed by god to love,
-the most incredible person in the universe.
+                    <p>This Valentine's Day and every day after, my heart is yours — completely, endlessly, forever.</p>
 
-Thank you for existing.
-Thank you for loving me.
-Thank you for being you.
-
-This Valentine’s Day and every day after,
-my heart is yours — completely, endlessly, forever.
-
-Happy Valentine’s Day, my love.
-Always yours,
-❤️</p>
+                    <p class="signature">Happy Valentine's Day, my love.<br>Always yours, ❤️</p>
                 </div>
             </div>
         </div>
@@ -658,68 +730,97 @@ Always yours,
                 <div class="polaroid-frame">
                     <div class="tape"></div>
                     <div class="photo-placeholder">
-       <img src="image1.jpg" alt="Our Memory">
-   </div>
+                        <img src="image1.jpg" alt="Our Memory">
+                    </div>
                 </div>
             </div>
 
-             <div class="photo-card" onclick="openLightbox(this)">
+            <!-- Photo Card 2 -->
+            <div class="photo-card" onclick="openLightbox(this)">
                 <div class="polaroid-frame">
                     <div class="tape"></div>
                     <div class="photo-placeholder">
-       <img src="image2.jpg" alt="Our Memory">
-   </div>
+                        <img src="image2.jpg" alt="Our Memory">
+                    </div>
                 </div>
             </div>
 
-             <div class="photo-card" onclick="openLightbox(this)">
+            <!-- Photo Card 3 -->
+            <div class="photo-card" onclick="openLightbox(this)">
                 <div class="polaroid-frame">
                     <div class="tape"></div>
                     <div class="photo-placeholder">
-       <img src="image3.jpg" alt="Our Memory">
-   </div>
-                </div>
-            </div> <div class="photo-card" onclick="openLightbox(this)">
-                <div class="polaroid-frame">
-                    <div class="tape"></div>
-                    <div class="photo-placeholder">
-       <img src="image4.jpg" alt="Our Memory">
-   </div>
-                </div>
-            </div> <div class="photo-card" onclick="openLightbox(this)">
-                <div class="polaroid-frame">
-                    <div class="tape"></div>
-                    <div class="photo-placeholder">
-       <img src="image5.jpg" alt="Memory1">
-   </div>
-                </div>
-            </div> <div class="photo-card" onclick="openLightbox(this)">
-                <div class="polaroid-frame">
-                    <div class="tape"></div>
-                    <div class="photo-placeholder">
-       <img src="image6.jpg" alt="Our Memory">
-   </div>
-                </div>
-            </div> <div class="photo-card" onclick="openLightbox(this)">
-                <div class="polaroid-frame">
-                    <div class="tape"></div>
-                    <div class="photo-placeholder">
-       <img src="image7.jpg" alt="Our Memory">
-   </div>
-                </div>
-            </div>
-             <div class="photo-card" onclick="openLightbox(this)">
-                <div class="polaroid-frame">
-                    <div class="tape"></div>
-                    <div class="photo-placeholder">
-       <img src="image8.jpg" alt="Our Memory">
-   </div>
+                        <img src="image3.jpg" alt="Our Memory">
+                    </div>
                 </div>
             </div>
 
-           
-           
-            
+            <!-- Photo Card 4 -->
+            <div class="photo-card" onclick="openLightbox(this)">
+                <div class="polaroid-frame">
+                    <div class="tape"></div>
+                    <div class="photo-placeholder">
+                        <img src="image4.jpg" alt="Our Memory">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Card 5 -->
+            <div class="photo-card" onclick="openLightbox(this)">
+                <div class="polaroid-frame">
+                    <div class="tape"></div>
+                    <div class="photo-placeholder">
+                        <img src="image5.jpg" alt="Our Memory">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Card 6 -->
+            <div class="photo-card" onclick="openLightbox(this)">
+                <div class="polaroid-frame">
+                    <div class="tape"></div>
+                    <div class="photo-placeholder">
+                        <img src="image6.jpg" alt="Our Memory">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Card 7 -->
+            <div class="photo-card" onclick="openLightbox(this)">
+                <div class="polaroid-frame">
+                    <div class="tape"></div>
+                    <div class="photo-placeholder">
+                        <img src="image7.jpg" alt="Our Memory">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Card 8 -->
+            <div class="photo-card" onclick="openLightbox(this)">
+                <div class="polaroid-frame">
+                    <div class="tape"></div>
+                    <div class="photo-placeholder">
+                        <img src="image8.jpg" alt="Our Memory">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filmy Closing Section -->
+        <div class="closing-section">
+            <div class="closing-content">
+                <div class="closing-hearts">💕 ✨ 💖 ✨ 💕</div>
+                <p class="filmy-line">
+                    These are just the pages of our story we've written so far...<br>
+                    But darling, this is only the beginning.<br>
+                    <span class="highlight-text">Until we fill a thousand more polaroids,</span><br>
+                    <span class="highlight-text">Until our love story becomes a masterpiece`,</span><br>
+                    <span class="highlight-text">Until infinity decides it's not enough...</span><br>
+                    <br>
+                    <span class="romantic-ending">I'll keep falling for you, over and over again. 💫</span>
+                </p>
+                <div class="to-be-continued">~ To be continued with endless love ~</div>
+            </div>
         </div>
     </div>
 
@@ -908,13 +1009,14 @@ Always yours,
                 document.getElementById('lightboxImage').src = img.src;
                 document.getElementById('lightbox').classList.add('active');
             } else {
-                // Show a helpful message for empty slots
                 const placeholder = card.querySelector('.photo-placeholder');
                 const icon = placeholder.querySelector('.photo-icon');
-                icon.style.transform = 'scale(1.2)';
-                setTimeout(() => {
-                    icon.style.transform = 'scale(1)';
-                }, 300);
+                if (icon) {
+                    icon.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        icon.style.transform = 'scale(1)';
+                    }, 300);
+                }
             }
         }
 
@@ -922,7 +1024,6 @@ Always yours,
             document.getElementById('lightbox').classList.remove('active');
         }
 
-        // Add transition to icons
         document.querySelectorAll('.photo-icon').forEach(icon => {
             icon.style.transition = 'transform 0.3s ease';
         });
