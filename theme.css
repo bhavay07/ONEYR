@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg-deep: #07030b;
+    --bg-plum: #13071c;
+    --bg-rose-night: #1d0a1a;
+    --rose-500: #f43f7a;
+    --rose-400: #fb719d;
+    --rose-300: #fda4af;
+    --rose-gold: #f5cba7;
+    --champagne: #fde8d7;
+    --lavender: #c084fc;
+    --text-primary: #fdf8fb;
+    --text-secondary: rgba(248, 232, 242, 0.82);
+    --text-muted: rgba(235, 210, 228, 0.58);
+    --glass-bg: rgba(17, 9, 24, 0.62);
+    --glass-bg-strong: rgba(14, 7, 20, 0.8);
+    --glass-border: rgba(255, 222, 236, 0.14);
+    --glass-highlight: rgba(255, 240, 246, 0.24);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-script: 'Dancing Script', cursive;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    min-height: 100dvh;
+    background:
+        radial-gradient(ellipse 80% 60% at 15% 10%, rgba(244, 63, 122, 0.14), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 20%, rgba(192, 132, 252, 0.12), transparent 60%),
+        radial-gradient(ellipse 90% 60% at 50% 95%, rgba(245, 203, 167, 0.1), transparent 60%),
+        linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-plum) 48%, var(--bg-rose-night) 100%);
+    color: var(--text-primary);
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Subtle editorial film grain */
+.film-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Ambient Aurora Gradient Orbs */
+.gradient-orbs {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: 0.28;
+    will-change: transform;
+    animation: float-orb 24s ease-in-out infinite;
+}
+
+.orb1 {
+    width: 540px;
+    height: 540px;
+    background: radial-gradient(circle, rgba(244, 63, 122, 0.85), transparent 70%);
+    top: -220px;
+    left: -180px;
+}
+
+.orb2 {
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(192, 132, 252, 0.75), transparent 70%);
+    top: 42%;
+    right: -180px;
+    animation-delay: -7s;
+}
+
+.orb3 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(245, 203, 167, 0.65), transparent 70%);
+    bottom: -240px;
+    left: 38%;
+    animation-delay: -14s;
+}
+
+@keyframes float-orb {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+        transform: translate3d(42px, -36px, 0) scale(1.1);
+    }
+    66% {
+        transform: translate3d(-28px, 28px, 0) scale(0.92);
+    }
+}
+
+#three-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Floating ambient petals layer */
+.petals-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.ambient-petal {
+    position: absolute;
+    bottom: -40px;
+    border-radius: 75% 15% 75% 15%;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: petal-drift linear infinite;
+}
+
+@keyframes petal-drift {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.7);
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.55;
+    }
+    85% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate3d(var(--drift-x, 80px), -110vh, 0) rotate(var(--spin, 320deg)) scale(1.05);
+        opacity: 0;
+    }
+}
+
+/* Focus visibility */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--rose-gold);
+    outline-offset: 4px;
+}
+
+/* Shared Shimmer Gradient Text */
+.gradient-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    background: linear-gradient(
+        125deg,
+        var(--champagne) 0%,
+        var(--rose-300) 28%,
+        var(--rose-gold) 52%,
+        #ffffff 70%,
+        var(--rose-400) 100%
+    );
+    background-size: 240% 240%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 6s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Page Transition Curtain */
+.page-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at center, rgba(244, 63, 122, 0.35), var(--bg-deep) 75%);
+    backdrop-filter: blur(18px);
+    transition: opacity 0.75s var(--ease-smooth);
+}
+
+.page-curtain.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.page-curtain.reveal-start {
+    opacity: 1;
+}
+
+/* Music Player Floating Glass Pill */
+.music-player {
+    position: fixed;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    right: max(22px, env(safe-area-inset-right));
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.music-btn {
+    min-width: 54px;
+    height: 54px;
+    padding: 0 18px 0 10px;
+    border-radius: 999px;
+    background: rgba(20, 10, 28, 0.78);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 222, 236, 0.22);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.55),
+        0 0 30px rgba(244, 63, 122, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: transform 0.35s var(--ease-spring), border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.music-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    border-color: rgba(245, 203, 167, 0.45);
+    box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.65),
+        0 0 42px rgba(244, 63, 122, 0.38);
+}
+
+.music-btn:active {
+    transform: scale(0.97);
+}
+
+.music-disc {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose-500), var(--lavender));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow: 0 4px 14px rgba(244, 63, 122, 0.45);
+}
+
+.music-btn.playing .music-disc::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(251, 113, 157, 0.55);
+    animation: music-wave 1.8s ease-out infinite;
+}
+
+@keyframes music-wave {
+    0% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.65);
+        opacity: 0;
+    }
+}
+
+.music-icon-svg {
+    width: 16px;
+    height: 16px;
+    fill: #fff;
+    transition: opacity 0.2s ease;
+}
+
+.music-btn.playing .music-icon-svg {
+    display: none;
+}
+
+.music-bars {
+    display: none;
+    gap: 2.5px;
+    height: 15px;
+    align-items: flex-end;
+}
+
+.music-btn.playing .music-bars {
+    display: flex;
+}
+
+.music-bar {
+    width: 2.5px;
+    background: #fff;
+    border-radius: 2px;
+    animation: bar-dance 0.65s ease-in-out infinite;
+}
+
+.music-bar:nth-child(1) { height: 7px; animation-delay: 0s; }
+.music-bar:nth-child(2) { height: 14px; animation-delay: 0.15s; }
+.music-bar:nth-child(3) { height: 10px; animation-delay: 0.3s; }
+.music-bar:nth-child(4) { height: 15px; animation-delay: 0.45s; }
+
+@keyframes bar-dance {
+    0%, 100% { transform: scaleY(0.45); }
+    50% { transform: scaleY(1); }
+}
+
+.music-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    line-height: 1.15;
+}
+
+.music-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--champagne);
+    letter-spacing: 0.03em;
+}
+
+.music-status {
+    font-size: 0.67rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+/* Floating Sparkle & Trail Particles */
+.sparkle-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    will-change: transform, opacity;
+    animation: sparkle-rise 1.15s var(--ease-smooth) forwards;
+}
+
+@keyframes sparkle-rise {
+    0% {
+        opacity: 0;
+        transform: translate3d(-50%, -50%, 0) scale(0.3) rotate(0deg);
+    }
+    25% {
+        opacity: 1;
+        transform: translate3d(-50%, calc(-50% - 14px), 0) scale(1.15) rotate(75deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(-50%, calc(-50% - 70px), 0) scale(0.4) rotate(220deg);
+    }
+}
+
+@media (max-width: 540px) {
+    .music-meta {
+        display: none;
+    }
+
+    .music-btn {
+        padding: 0;
+        width: 52px;
+        height: 52px;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
