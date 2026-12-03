@@ -128,8 +128,8 @@
 
         .hero-emblem-wrap {
             position: relative;
-            width: 96px;
-            height: 96px;
+            width: 112px;
+            height: 112px;
             margin: 0 auto 22px;
             display: flex;
             align-items: center;
@@ -140,20 +140,57 @@
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            border: 1px solid rgba(245, 203, 167, 0.28);
-            animation: spin-slow 18s linear infinite;
+            border: 1px solid rgba(245, 203, 167, 0.32);
+            animation: spin-slow 16s linear infinite;
         }
 
         .hero-ring::after {
             content: '';
             position: absolute;
-            top: -3px;
+            top: -3.5px;
             left: 50%;
-            width: 5px;
-            height: 5px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background: var(--rose-gold);
-            box-shadow: 0 0 10px var(--rose-gold);
+            box-shadow: 0 0 14px var(--rose-gold), 0 0 24px rgba(245, 203, 167, 0.8);
+        }
+
+        .hero-ring-2 {
+            position: absolute;
+            inset: 11px;
+            border-radius: 50%;
+            border: 1px dashed rgba(251, 113, 157, 0.35);
+            animation: spin-slow 11s linear infinite reverse;
+        }
+
+        .hero-ring-3 {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 1px solid rgba(192, 132, 252, 0.25);
+            animation: hero-tilt-orbit 9s linear infinite;
+        }
+
+        @keyframes hero-tilt-orbit {
+            0% { transform: rotateX(62deg) rotateY(22deg) rotateZ(0deg); }
+            100% { transform: rotateX(62deg) rotateY(22deg) rotateZ(360deg); }
+        }
+
+        .hero-pulse-wave {
+            position: absolute;
+            inset: 14px;
+            border-radius: 50%;
+            border: 1px solid rgba(251, 113, 157, 0.45);
+            animation: hero-sonar 3.2s ease-out infinite;
+            pointer-events: none;
+        }
+
+        .hero-pulse-wave.wave-2 { animation-delay: 1.6s; }
+
+        @keyframes hero-sonar {
+            0% { transform: scale(0.85); opacity: 0.72; }
+            100% { transform: scale(1.85); opacity: 0; }
         }
 
         @keyframes spin-slow {
@@ -286,19 +323,48 @@
         }
 
         .love-message {
-            background: linear-gradient(155deg, rgba(24, 11, 32, 0.76), rgba(13, 7, 19, 0.86));
-            backdrop-filter: blur(36px) saturate(180%);
-            -webkit-backdrop-filter: blur(36px) saturate(180%);
+            background: linear-gradient(155deg, rgba(26, 12, 34, 0.78), rgba(12, 6, 18, 0.88));
+            backdrop-filter: blur(36px) saturate(185%);
+            -webkit-backdrop-filter: blur(36px) saturate(185%);
             border-radius: 36px;
-            padding: 58px 52px 50px;
-            border: 1px solid var(--glass-border);
+            padding: 62px 54px 52px;
+            border: 1px solid rgba(255, 222, 236, 0.17);
             box-shadow:
-                0 32px 84px rgba(0, 0, 0, 0.65),
-                0 0 110px rgba(244, 63, 122, 0.12),
+                0 32px 84px rgba(0, 0, 0, 0.68),
+                0 0 110px rgba(244, 63, 122, 0.14),
                 inset 0 1px 0 var(--glass-highlight);
             text-align: center;
             position: relative;
             overflow: hidden;
+        }
+
+        .letter-foil-frame {
+            position: absolute;
+            inset: 14px;
+            border-radius: 26px;
+            border: 1px solid rgba(245, 203, 167, 0.13);
+            pointer-events: none;
+        }
+
+        .letter-foil-frame::before,
+        .letter-foil-frame::after {
+            content: '✦';
+            position: absolute;
+            font-size: 10px;
+            color: rgba(245, 203, 167, 0.45);
+        }
+
+        .letter-foil-frame::before { top: 10px; left: 14px; }
+        .letter-foil-frame::after { bottom: 10px; right: 14px; }
+
+        .stanza-opening::first-letter {
+            font-family: var(--font-display);
+            font-size: 2.85rem;
+            font-weight: 600;
+            line-height: 0.9;
+            padding-right: 4px;
+            color: var(--rose-gold);
+            text-shadow: 0 0 22px rgba(245, 203, 167, 0.45);
         }
 
         .love-message::before {
@@ -482,16 +548,41 @@
             bottom: 30px;
             left: 20px;
             width: 2px;
+            background: rgba(255, 222, 236, 0.12);
+            border-radius: 999px;
+        }
+
+        .timeline-spine-fill {
+            position: absolute;
+            top: 18px;
+            left: 20px;
+            width: 2px;
+            height: 0%;
+            max-height: calc(100% - 48px);
             background: linear-gradient(
                 to bottom,
-                rgba(244, 63, 122, 0.15),
-                rgba(251, 113, 157, 0.65) 18%,
-                rgba(245, 203, 167, 0.7) 52%,
-                rgba(192, 132, 252, 0.75) 85%,
-                rgba(244, 63, 122, 0.2)
+                var(--rose-400),
+                var(--rose-gold) 48%,
+                var(--lavender) 85%,
+                var(--champagne)
             );
-            box-shadow: 0 0 18px rgba(244, 63, 122, 0.35);
+            box-shadow: 0 0 18px rgba(244, 63, 122, 0.75), 0 0 30px rgba(245, 203, 167, 0.45);
             border-radius: 999px;
+            transition: height 0.15s ease-out;
+            pointer-events: none;
+        }
+
+        .timeline-spine-fill::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--champagne);
+            box-shadow: 0 0 16px var(--rose-gold), 0 0 28px var(--rose-400);
         }
 
         .chapter-block {
@@ -629,78 +720,123 @@
 
         .photo-card {
             --tilt: -1.8deg;
+            --glare-x: 50%;
+            --glare-y: 30%;
             position: relative;
             cursor: pointer;
             transform: rotate(var(--tilt));
+            transform-style: preserve-3d;
             transition: transform 0.55s var(--ease-spring), filter 0.35s ease;
             will-change: transform;
             outline: none;
+            animation: polaroid-levitate 6.5s ease-in-out infinite;
         }
 
-        .photo-card-wrap:nth-child(2n) .photo-card { --tilt: 1.6deg; }
-        .photo-card-wrap:nth-child(3n) .photo-card { --tilt: -1.1deg; }
+        @keyframes polaroid-levitate {
+            0%, 100% { margin-top: 0px; }
+            50% { margin-top: -7px; }
+        }
+
+        .photo-card-wrap:nth-child(2n) .photo-card {
+            --tilt: 1.6deg;
+            animation-delay: -2.1s;
+        }
+
+        .photo-card-wrap:nth-child(3n) .photo-card {
+            --tilt: -1.1deg;
+            animation-delay: -4.2s;
+        }
 
         .photo-card:hover,
         .photo-card:focus-visible {
+            animation-play-state: paused;
             transform: translateY(-14px) rotate(0deg) scale(1.03);
             z-index: 12;
         }
 
+        .photo-card.tilting {
+            transition: transform 0.1s ease-out;
+        }
+
         .polaroid-frame {
-            background: linear-gradient(155deg, #fcf9f4 0%, #f3ece2 100%);
+            background:
+                radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.65), transparent 55%),
+                linear-gradient(155deg, #fdfaf5 0%, #f4ede3 100%);
             padding: 13px 13px 16px;
-            border-radius: 5px;
+            border-radius: 6px;
             box-shadow:
-                0 14px 28px rgba(0, 0, 0, 0.45),
-                0 28px 54px rgba(0, 0, 0, 0.32),
-                0 0 0 1px rgba(255, 255, 255, 0.45);
+                0 16px 32px rgba(0, 0, 0, 0.48),
+                0 30px 58px rgba(0, 0, 0, 0.34),
+                0 0 0 1px rgba(255, 248, 240, 0.55);
             position: relative;
             transition: box-shadow 0.45s ease;
         }
 
         .photo-card:hover .polaroid-frame {
             box-shadow:
-                0 24px 48px rgba(0, 0, 0, 0.62),
-                0 0 42px rgba(244, 63, 122, 0.25),
-                0 0 0 1px rgba(253, 232, 215, 0.75);
+                0 26px 52px rgba(0, 0, 0, 0.65),
+                0 0 46px rgba(244, 63, 122, 0.28),
+                0 0 22px rgba(245, 203, 167, 0.2),
+                0 0 0 1px rgba(253, 232, 215, 0.82);
         }
 
         .tape {
             position: absolute;
-            width: 88px;
+            width: 92px;
             height: 24px;
             top: -11px;
             left: 50%;
             transform: translateX(-50%) rotate(var(--tape-rot, -2deg));
             background: linear-gradient(
                 135deg,
-                rgba(245, 203, 167, 0.78),
-                rgba(251, 168, 194, 0.62)
+                rgba(245, 203, 167, 0.84),
+                rgba(251, 168, 194, 0.66)
             );
             backdrop-filter: blur(2px);
             box-shadow:
                 0 3px 8px rgba(0, 0, 0, 0.22),
-                inset 0 1px 0 rgba(255, 255, 255, 0.55);
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
             z-index: 3;
             border-radius: 2px;
+            clip-path: polygon(3% 0%, 97% 0%, 100% 25%, 98% 55%, 100% 100%, 2% 100%, 0% 60%, 2% 25%);
         }
 
         .photo-card-wrap:nth-child(even) .tape {
             --tape-rot: 2.5deg;
-            background: linear-gradient(135deg, rgba(253, 232, 215, 0.8), rgba(245, 203, 167, 0.65));
+            background: linear-gradient(135deg, rgba(253, 232, 215, 0.84), rgba(245, 203, 167, 0.68));
         }
 
         .photo-placeholder {
             width: 100%;
             aspect-ratio: 3 / 4;
-            background: #e9e2d8;
+            background: #1a101f;
             position: relative;
             overflow: hidden;
-            border-radius: 2px;
+            border-radius: 3px;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.25);
         }
 
         .polaroid-landscape .photo-placeholder {
             aspect-ratio: 16 / 10;
+        }
+
+        .photo-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                280px circle at var(--glare-x, 50%) var(--glare-y, 30%),
+                rgba(255, 240, 246, 0.22),
+                transparent 65%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .photo-card:hover .photo-placeholder::before {
+            opacity: 1;
         }
 
         .photo-placeholder::after {
@@ -710,12 +846,13 @@
             background: linear-gradient(
                 120deg,
                 transparent 30%,
-                rgba(255, 255, 255, 0.24) 50%,
+                rgba(255, 255, 255, 0.26) 50%,
                 transparent 70%
             );
             transform: translateX(-120%);
             transition: transform 0.75s var(--ease-smooth);
             pointer-events: none;
+            z-index: 2;
         }
 
         .photo-card:hover .photo-placeholder::after {
@@ -726,6 +863,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center 22%;
             display: block;
             transition: transform 0.7s var(--ease-smooth);
         }
@@ -760,7 +898,7 @@
             flex-shrink: 0;
         }
 
-        /* ============ CHAPTER IV FEATURED VIDEO POLAROID ============ */
+        /* ============ FEATURED VIDEO POLAROID + COMPANION NOTE ============ */
         .chapter-new-subgrid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -769,9 +907,77 @@
         }
 
         .video-feature-wrap {
-            margin-top: 42px;
-            display: flex;
-            justify-content: flex-start;
+            margin-top: 46px;
+            display: grid;
+            grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+            gap: 36px;
+            align-items: center;
+        }
+
+        .video-companion-note {
+            background: linear-gradient(150deg, rgba(28, 12, 36, 0.68), rgba(14, 7, 20, 0.8));
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            border: 1px solid rgba(245, 203, 167, 0.2);
+            border-radius: 28px;
+            padding: 36px 34px;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 22px 54px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        .video-companion-note::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 14%;
+            right: 40%;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(245, 203, 167, 0.7), transparent);
+        }
+
+        .companion-kicker {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+            margin-bottom: 12px;
+        }
+
+        .companion-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.65rem, 3vw, 2.15rem);
+            font-weight: 500;
+            color: var(--champagne);
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .companion-quote {
+            font-family: var(--font-display);
+            font-size: 1.22rem;
+            font-style: italic;
+            line-height: 1.75;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .companion-stamp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(244, 63, 122, 0.14);
+            border: 1px solid rgba(251, 113, 157, 0.28);
+            font-size: 0.74rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--rose-300);
         }
 
         .video-polaroid-card {
@@ -892,7 +1098,17 @@
             align-items: center;
             justify-content: center;
             box-shadow: 0 12px 32px rgba(244, 63, 122, 0.55);
+            position: relative;
             transition: transform 0.3s var(--ease-spring);
+        }
+
+        .video-play-circle::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(251, 113, 157, 0.65);
+            animation: hero-sonar 2.2s ease-out infinite;
         }
 
         .video-play-overlay:hover .video-play-circle {
@@ -1189,6 +1405,15 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 34px 24px;
             }
+
+            .video-feature-wrap {
+                grid-template-columns: 1fr;
+                justify-items: start;
+            }
+
+            .video-companion-note {
+                max-width: 540px;
+            }
         }
 
         @media (max-width: 680px) {
@@ -1274,7 +1499,8 @@
         <a href="index.html" class="nav-pill-link">← Start</a>
         <a href="#letter" class="nav-pill-link active" data-section="letter">Letter</a>
         <a href="#moments" class="nav-pill-link" data-section="moments">Timeline</a>
-        <a href="#chapter-4" class="nav-pill-link" data-section="chapter-4">New</a>
+        <a href="#chapter-4" class="nav-pill-link" data-section="chapter-4">Year One</a>
+        <a href="#chapter-5" class="nav-pill-link" data-section="chapter-5">Latest ✨</a>
         <a href="#forever" class="nav-pill-link" data-section="forever">Forever</a>
     </nav>
 
@@ -1284,8 +1510,10 @@
         <div class="orb orb2"></div>
         <div class="orb orb3"></div>
     </div>
+    <div class="aurora-ribbon"></div>
     <canvas id="three-canvas"></canvas>
     <div class="petals-layer" id="petalsLayer"></div>
+    <div class="vignette-layer"></div>
     <div class="film-grain"></div>
 
     <!-- Main Content -->
@@ -1298,7 +1526,11 @@
                 <span>✦</span>
             </div>
             <div class="hero-emblem-wrap">
+                <div class="hero-pulse-wave"></div>
+                <div class="hero-pulse-wave wave-2"></div>
                 <div class="hero-ring"></div>
+                <div class="hero-ring-2"></div>
+                <div class="hero-ring-3"></div>
                 <svg class="hero-heart-svg" viewBox="0 0 24 24" aria-hidden="true">
                     <defs>
                         <linearGradient id="galHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1328,8 +1560,8 @@
                     <div class="milestone-label">Fell In Love · 2026</div>
                 </div>
                 <div class="milestone-card">
-                    <div class="milestone-value" style="font-size: 1.55rem;">1+ Yr</div>
-                    <div class="milestone-label">Best Year Ever</div>
+                    <div class="milestone-value" id="daysTogetherCount" style="font-size: 1.55rem;" data-count="365">365+</div>
+                    <div class="milestone-label">Days Of Loving You</div>
                 </div>
             </div>
 
@@ -1342,6 +1574,7 @@
         <!-- Love Letter Section -->
         <section class="love-message-section" id="letter" aria-label="One Year Love Letter">
             <div class="love-message reveal">
+                <div class="letter-foil-frame" aria-hidden="true"></div>
                 <div class="wax-seal" aria-hidden="true">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="#fde8d7">
                         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -1349,9 +1582,10 @@
                 </div>
                 <h2 class="love-title">To My Bbg 💌</h2>
                 <p class="letter-subtitle">27 Nov 2025 · 31 Dec Night · 1 Jan 2026</p>
+                <div class="ornament-divider" style="margin-bottom: 30px;" aria-hidden="true">♥</div>
 
                 <div class="love-stanzas">
-                    <p class="stanza reveal">
+                    <p class="stanza stanza-opening reveal">
                         It all began on <span class="line-glow">27th November 2025</span> — the day we started talking,<br>
                         when a simple conversation quietly became my favorite part of every day.<br>
                         Before you walked into my life, the world felt ordinary,<br>
@@ -1466,10 +1700,12 @@
                 <a href="#chapter-1" class="chapter-jump">Ch. I · 27 Nov 2025</a>
                 <a href="#chapter-2" class="chapter-jump">Ch. II · 31 Dec Night</a>
                 <a href="#chapter-3" class="chapter-jump">Ch. III · 1 Jan 2026</a>
-                <a href="#chapter-4" class="chapter-jump">Ch. IV · One Year &amp; Today ✨</a>
+                <a href="#chapter-4" class="chapter-jump">Ch. IV · One Year</a>
+                <a href="#chapter-5" class="chapter-jump">Ch. V · Golden Nights ✨</a>
             </div>
 
-            <div class="timeline-track">
+            <div class="timeline-track" id="timelineTrack">
+                <div class="timeline-spine-fill" id="timelineSpineFill" aria-hidden="true"></div>
                 <!-- CHAPTER 1: 27 Nov 2025 -->
                 <article class="chapter-block reveal" id="chapter-1">
                     <div class="chapter-node" aria-hidden="true">I</div>
@@ -1721,20 +1957,20 @@
 
                     <!-- Featured Video Memory (new1.mp4) -->
                     <div class="video-feature-wrap reveal">
-                        <div class="video-polaroid-card" id="videoCard">
+                        <div class="video-polaroid-card" data-media-type="video" data-src="new1.mp4" data-caption="My favorite kind of chaos &amp; laughs 🎥💕">
                             <div class="video-badge-row">
                                 <span class="video-badge">
                                     <span class="video-dot"></span>
-                                    <span>Motion Memory · Video</span>
+                                    <span>Motion Memory · Reel 01</span>
                                 </span>
-                                <button class="video-expand-btn" id="expandVideoBtn" type="button" aria-label="Watch video fullscreen in lightbox">
+                                <button class="video-expand-btn" type="button" aria-label="Watch video fullscreen in lightbox">
                                     Expand ⤢
                                 </button>
                             </div>
 
                             <div class="video-frame">
-                                <video id="memoryVideo" src="new1.mp4" controls playsinline preload="metadata"></video>
-                                <div class="video-play-overlay" id="videoOverlay" role="button" tabindex="0" aria-label="Play memory video">
+                                <video src="new1.mp4" controls playsinline preload="metadata"></video>
+                                <div class="video-play-overlay" role="button" tabindex="0" aria-label="Play memory video">
                                     <div class="video-play-circle">
                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" style="margin-left: 3px;">
                                             <path d="M8 5v14l11-7z"/>
@@ -1748,6 +1984,134 @@
                                 <span class="polaroid-index" style="color: var(--rose-gold);">13</span>
                             </div>
                         </div>
+
+                        <aside class="video-companion-note">
+                            <span class="companion-kicker">✦ Motion Keepsake · 01 ✦</span>
+                            <h4 class="companion-title">Still Acting Silly Together</h4>
+                            <p class="companion-quote">
+                                “Even after a whole year, one look at you still turns any ordinary second into my favorite memory to replay.”
+                            </p>
+                            <span class="companion-stamp">♥ Press Play To Relive It</span>
+                        </aside>
+                    </div>
+                </article>
+
+                <!-- CHAPTER 5: Golden Nights & Latest Memories (from pics/) -->
+                <article class="chapter-block reveal" id="chapter-5">
+                    <div class="chapter-node" aria-hidden="true">V</div>
+                    <div class="chapter-header-card">
+                        <div class="chapter-meta">
+                            <span class="chapter-tag">Chapter 05 · Latest Memories</span>
+                            <span class="chapter-era">Golden Evenings, Car Rides &amp; Candid Smiles</span>
+                        </div>
+                        <h3 class="chapter-title">Golden Nights &amp; Newest Chapters</h3>
+                        <p class="chapter-desc">
+                            Warm golden lights, your red dress stealing the entire room, our fingers intertwined, late-evening car rides, and silly mirror reels — adding brand-new pages to a story that only gets sweeter.
+                        </p>
+                    </div>
+
+                    <div class="chapter-new-subgrid">
+                        <!-- Portrait bar/lounge photos (pics/i3.jpeg & pics/i4.jpeg) -->
+                        <div class="photo-card-wrap reveal">
+                            <div class="photo-card" tabindex="0" role="button" aria-label="Open Memory 14" data-media-type="image" data-caption="Looking at my favorite view ✨">
+                                <div class="polaroid-frame">
+                                    <div class="tape"></div>
+                                    <div class="photo-placeholder">
+                                        <img src="pics/i3.jpeg" alt="Looking into each other's eyes under warm lounge lights" loading="lazy">
+                                    </div>
+                                    <div class="polaroid-footer">
+                                        <span class="polaroid-caption">My favorite view ✨</span>
+                                        <span class="polaroid-index">14</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="photo-card-wrap reveal">
+                            <div class="photo-card" tabindex="0" role="button" aria-label="Open Memory 15" data-media-type="image" data-caption="Your smile steals every room 🌹">
+                                <div class="polaroid-frame">
+                                    <div class="tape"></div>
+                                    <div class="photo-placeholder">
+                                        <img src="pics/i4.jpeg" alt="Candid smiling together in red dress and sage shirt" loading="lazy">
+                                    </div>
+                                    <div class="polaroid-footer">
+                                        <span class="polaroid-caption">Stealing every room 🌹</span>
+                                        <span class="polaroid-index">15</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Landscape photos (pics/new2.jpeg & pics/car-selfie.jpg) -->
+                        <div class="photo-card-wrap reveal">
+                            <div class="photo-card polaroid-landscape" tabindex="0" role="button" aria-label="Open Memory 16" data-media-type="image" data-caption="Hand in hand, heart in heart 💫">
+                                <div class="polaroid-frame">
+                                    <div class="tape"></div>
+                                    <div class="photo-placeholder">
+                                        <img src="pics/new2.jpeg" alt="Holding hands and smiling closely at each other" loading="lazy">
+                                    </div>
+                                    <div class="polaroid-footer">
+                                        <span class="polaroid-caption">Hand in hand 💫</span>
+                                        <span class="polaroid-index">16</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="photo-card-wrap reveal">
+                            <div class="photo-card polaroid-landscape" tabindex="0" role="button" aria-label="Open Memory 17" data-media-type="image" data-caption="Evening car rides &amp; your cutest pout 🚗💕">
+                                <div class="polaroid-frame">
+                                    <div class="tape"></div>
+                                    <div class="photo-placeholder">
+                                        <img src="pics/car-selfie.jpg" alt="Cozy evening car selfie together" loading="lazy">
+                                    </div>
+                                    <div class="polaroid-footer">
+                                        <span class="polaroid-caption">Rides &amp; cute pouts 🚗💕</span>
+                                        <span class="polaroid-index">17</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Video Memory 2 (pics/v1.mp4) -->
+                    <div class="video-feature-wrap reveal">
+                        <div class="video-polaroid-card" data-media-type="video" data-src="pics/v1.mp4" data-caption="Cozy mirror reels &amp; cheeky smiles 🎥💖">
+                            <div class="video-badge-row">
+                                <span class="video-badge">
+                                    <span class="video-dot"></span>
+                                    <span>Motion Memory · Reel 02</span>
+                                </span>
+                                <button class="video-expand-btn" type="button" aria-label="Watch second video fullscreen in lightbox">
+                                    Expand ⤢
+                                </button>
+                            </div>
+
+                            <div class="video-frame">
+                                <video src="pics/v1.mp4" controls playsinline preload="metadata"></video>
+                                <div class="video-play-overlay" role="button" tabindex="0" aria-label="Play latest memory video">
+                                    <div class="video-play-circle">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" style="margin-left: 3px;">
+                                            <path d="M8 5v14l11-7z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="video-footer">
+                                <span class="video-caption">Cozy mirror reels &amp; cheeky smiles 🎥💖</span>
+                                <span class="polaroid-index" style="color: var(--rose-gold);">18</span>
+                            </div>
+                        </div>
+
+                        <aside class="video-companion-note">
+                            <span class="companion-kicker">✦ Motion Keepsake · 02 ✦</span>
+                            <h4 class="companion-title">Forever My Favorite Co-Star</h4>
+                            <p class="companion-quote">
+                                “From fixing my hair in the mirror to your playful little expressions — you make every frame feel like home.”
+                            </p>
+                            <span class="companion-stamp">♥ Latest Chapter Added</span>
+                        </aside>
                     </div>
                 </article>
             </div>
@@ -1841,6 +2205,8 @@
 
         // ============ READING PROGRESS & ACTIVE NAV ============
         const progressEl = document.getElementById('scrollProgress');
+        const timelineTrackEl = document.getElementById('timelineTrack');
+        const timelineSpineFillEl = document.getElementById('timelineSpineFill');
         const navLinks = document.querySelectorAll('.nav-pill-link[data-section]');
         const trackedSections = Array.from(navLinks).map(link => ({
             link,
@@ -1852,6 +2218,13 @@
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
             progressEl.style.width = `${pct}%`;
+
+            if (timelineTrackEl && timelineSpineFillEl) {
+                const trackRect = timelineTrackEl.getBoundingClientRect();
+                const viewportAnchor = window.innerHeight * 0.62;
+                const filledPx = Math.max(0, Math.min(trackRect.height - 48, viewportAnchor - trackRect.top));
+                timelineSpineFillEl.style.height = `${filledPx}px`;
+            }
 
             const checkpoint = scrollTop + window.innerHeight * 0.38;
             let activeId = 'letter';
@@ -1869,6 +2242,14 @@
         updateScrollIndicators();
 
         // ============ ANIMATED 1-YEAR MILESTONE COUNT-UP ============
+        const daysTogetherEl = document.getElementById('daysTogetherCount');
+        if (daysTogetherEl) {
+            const startDate = new Date('2025-11-27T00:00:00');
+            const totalDays = Math.max(365, Math.floor((new Date() - startDate) / (1000 * 60 * 60 * 24)));
+            daysTogetherEl.dataset.count = String(totalDays);
+            daysTogetherEl.textContent = `${totalDays}+`;
+        }
+
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!prefersReducedMotion) {
             document.querySelectorAll('.milestone-value[data-count]').forEach((el) => {
@@ -1879,7 +2260,7 @@
                 function step(now) {
                     const t = Math.min(1, (now - start) / duration);
                     const eased = 1 - Math.pow(1 - t, 3);
-                    el.textContent = String(Math.round(target * eased));
+                    el.textContent = `${Math.round(target * eased)}+`;
                     if (t < 1) requestAnimationFrame(step);
                 }
                 el.textContent = '0';
@@ -1913,15 +2294,26 @@
             revealEls.forEach(el => el.classList.add('visible'));
         }
 
-        // ============ VIDEO CARD & SMART MUSIC DUCKING ============
+        // ============ VIDEO CARDS & SMART MUSIC DUCKING ============
         const bgMusic = document.getElementById('bgMusic');
         const musicBtnEl = document.getElementById('musicBtn');
         const musicStatusEl = document.getElementById('musicStatus');
-        const memoryVideo = document.getElementById('memoryVideo');
-        const videoCard = document.getElementById('videoCard');
-        const videoOverlay = document.getElementById('videoOverlay');
+        const videoCards = Array.from(document.querySelectorAll('.video-polaroid-card'));
+        const inlineVideos = videoCards.map(card => card.querySelector('video')).filter(Boolean);
         const lightboxVideo = document.getElementById('lightboxVideo');
         let bgWasPlayingBeforeVideo = false;
+
+        function anyVideoPlaying() {
+            return !lightboxVideo.paused || inlineVideos.some(v => !v.paused);
+        }
+
+        function pauseOtherInlineVideos(exceptVideo) {
+            inlineVideos.forEach((v) => {
+                if (v !== exceptVideo && !v.paused) {
+                    v.pause();
+                }
+            });
+        }
 
         function pauseBgForVideo() {
             if (bgMusic && !bgMusic.paused) {
@@ -1933,7 +2325,7 @@
         }
 
         function resumeBgAfterVideo() {
-            if (bgWasPlayingBeforeVideo && bgMusic && memoryVideo.paused && lightboxVideo.paused) {
+            if (bgWasPlayingBeforeVideo && bgMusic && !anyVideoPlaying()) {
                 bgWasPlayingBeforeVideo = false;
                 bgMusic.play().then(() => {
                     musicBtnEl.classList.add('playing');
@@ -1942,48 +2334,49 @@
             }
         }
 
-        memoryVideo.addEventListener('play', () => {
-            videoCard.classList.add('is-playing');
-            pauseBgForVideo();
-        });
+        videoCards.forEach((card) => {
+            const video = card.querySelector('video');
+            const overlay = card.querySelector('.video-play-overlay');
+            if (!video) return;
 
-        memoryVideo.addEventListener('pause', () => {
-            videoCard.classList.remove('is-playing');
-            resumeBgAfterVideo();
-        });
+            video.addEventListener('play', () => {
+                pauseOtherInlineVideos(video);
+                card.classList.add('is-playing');
+                pauseBgForVideo();
+            });
 
-        memoryVideo.addEventListener('ended', () => {
-            videoCard.classList.remove('is-playing');
-            resumeBgAfterVideo();
-        });
+            video.addEventListener('pause', () => {
+                card.classList.remove('is-playing');
+                resumeBgAfterVideo();
+            });
 
-        videoOverlay.addEventListener('click', () => {
-            memoryVideo.play();
-        });
+            video.addEventListener('ended', () => {
+                card.classList.remove('is-playing');
+                resumeBgAfterVideo();
+            });
 
-        videoOverlay.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                memoryVideo.play();
+            if (overlay) {
+                overlay.addEventListener('click', () => video.play());
+                overlay.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        video.play();
+                    }
+                });
             }
         });
 
-        // ============ INTERACTIVE LIGHTBOX (12 PHOTOS + 1 VIDEO) ============
-        const photoCards = Array.from(document.querySelectorAll('.photo-card'));
-        const mediaItems = photoCards.map((card) => {
+        // ============ INTERACTIVE LIGHTBOX (ALL PHOTOS + VIDEOS IN ORDER) ============
+        const galleryCards = Array.from(document.querySelectorAll('.photo-card, .video-polaroid-card'));
+        const mediaItems = galleryCards.map((card) => {
+            const isVideo = card.dataset.mediaType === 'video';
             const img = card.querySelector('img');
             return {
-                type: 'image',
-                src: img ? img.src : '',
-                alt: img ? img.alt : 'Memory',
+                type: isVideo ? 'video' : 'image',
+                src: isVideo ? (card.dataset.src || '') : (img ? img.src : ''),
+                alt: img ? img.alt : 'Our Video Memory',
                 caption: card.dataset.caption || ''
             };
-        });
-        mediaItems.push({
-            type: 'video',
-            src: 'new1.mp4',
-            alt: 'Our Video Memory',
-            caption: 'My favorite kind of chaos & laughs 🎥💕'
         });
 
         const lightbox = document.getElementById('lightbox');
@@ -2001,7 +2394,7 @@
                 lightboxImg.style.display = 'none';
                 lightboxVideo.style.display = 'block';
                 lightboxVideo.src = item.src;
-                memoryVideo.pause();
+                pauseOtherInlineVideos(null);
                 pauseBgForVideo();
                 lightboxVideo.play().catch(() => {});
             } else {
@@ -2031,19 +2424,24 @@
             resumeBgAfterVideo();
         }
 
-        photoCards.forEach((card, idx) => {
-            card.addEventListener('click', () => openLightbox(idx));
-            card.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openLightbox(idx);
+        galleryCards.forEach((card, idx) => {
+            if (card.classList.contains('photo-card')) {
+                card.addEventListener('click', () => openLightbox(idx));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openLightbox(idx);
+                    }
+                });
+            } else {
+                const expandBtn = card.querySelector('.video-expand-btn');
+                if (expandBtn) {
+                    expandBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        openLightbox(idx);
+                    });
                 }
-            });
-        });
-
-        document.getElementById('expandVideoBtn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            openLightbox(mediaItems.length - 1);
+            }
         });
 
         lightboxVideo.addEventListener('play', pauseBgForVideo);
@@ -2081,10 +2479,48 @@
             }
         }, { passive: true });
 
-        // ============ VIRTUAL HUG BUTTON ============
+        // ============ INTERACTIVE 3D POLAROID TILT & HOLOGRAPHIC GLARE ============
+        if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            document.querySelectorAll('.photo-card').forEach((card) => {
+                card.addEventListener('pointermove', (e) => {
+                    if (e.pointerType !== 'mouse') return;
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const px = (x / rect.width) * 100;
+                    const py = (y / rect.height) * 100;
+                    const rotY = ((x / rect.width) - 0.5) * 12;
+                    const rotX = ((y / rect.height) - 0.5) * -12;
+
+                    card.classList.add('tilting');
+                    card.style.setProperty('--glare-x', `${px}%`);
+                    card.style.setProperty('--glare-y', `${py}%`);
+                    card.style.transform = `perspective(900px) translateY(-14px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.03)`;
+                });
+
+                card.addEventListener('pointerleave', () => {
+                    card.classList.remove('tilting');
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        // ============ VIRTUAL HUG BUTTON & COSMIC SHOWER ============
         const hugBtn = document.getElementById('hugBtn');
         const hugToast = document.getElementById('hugToast');
         let hugTimer = null;
+
+        function launchCelebrationShower() {
+            if (prefersReducedMotion) return;
+            const glyphs = ['💕', '💖', '✨', '🌸', '💫', '✦', '🤍'];
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = window.innerHeight * (0.35 + Math.random() * 0.55);
+                    spawnSparkle(x, y, glyphs);
+                }, i * 32);
+            }
+        }
 
         hugBtn.addEventListener('click', () => {
             hugToast.classList.add('show');
@@ -2095,16 +2531,13 @@
             const cx = rect.left + rect.width / 2;
             const cy = rect.top + rect.height / 2;
 
-            for (let i = 0; i < 26; i++) {
-                setTimeout(() => {
-                    const offsetX = (Math.random() - 0.5) * 150;
-                    const offsetY = (Math.random() - 0.5) * 60;
-                    spawnSparkle(cx + offsetX, cy + offsetY, ['💕', '💖', '🤗', '✨', '🌸']);
-                }, i * 35);
-            }
+            spawnCelestialRipple(cx, cy);
+            setTimeout(() => spawnCelestialRipple(cx, cy), 150);
+            spawnStarburst(cx, cy, 24, ['💕', '💖', '🤗', '✨', '🌸', '💫']);
+            launchCelebrationShower();
         });
 
-        // Ambient click sparkle
+        // Ambient click cosmic ripple + starburst
         document.addEventListener('click', (e) => {
             if (
                 e.target.closest('.photo-card') ||
@@ -2116,7 +2549,8 @@
             ) {
                 return;
             }
-            spawnSparkle(e.clientX, e.clientY);
+            spawnCelestialRipple(e.clientX, e.clientY);
+            spawnStarburst(e.clientX, e.clientY, 10);
         });
 
         console.log('%c💕 One Year With You, Rii — Made with Infinite Love 💕', 'font-size: 22px; color: #fb719d; font-weight: bold;');

@@ -84,10 +84,99 @@
             return new THREE.Points(geo, mat);
         }
 
-        const starsMesh = makeParticleLayer(starCount, 125, 0.75, 0.9, starTexture);
-        const bokehMesh = makeParticleLayer(bokehCount, 95, 2.8, 0.42, bokehTexture);
+        const starsMesh = makeParticleLayer(starCount, 125, 0.78, 0.92, starTexture);
+        const bokehMesh = makeParticleLayer(bokehCount, 95, 3.1, 0.45, bokehTexture);
+        const warmDustMesh = makeParticleLayer(Math.round(bokehCount * 0.45), 80, 1.85, 0.36, bokehTexture);
         scene.add(starsMesh);
         scene.add(bokehMesh);
+        scene.add(warmDustMesh);
+
+        // 3D Swirling Cosmic Spiral Love Galaxy
+        const galaxyCount = 720;
+        const galGeo = new THREE.BufferGeometry();
+        const galPos = new Float32Array(galaxyCount * 3);
+        const galCol = new Float32Array(galaxyCount * 3);
+        const arms = 3;
+        for (let i = 0; i < galaxyCount; i++) {
+            const radius = 5 + Math.pow(Math.random(), 0.78) * 38;
+            const armAngle = ((i % arms) / arms) * Math.PI * 2;
+            const spinAngle = radius * 0.24;
+            const scatter = (Math.random() - 0.5) * (1.2 + radius * 0.14);
+            const angle = armAngle + spinAngle;
+
+            galPos[i * 3] = Math.cos(angle) * radius + scatter;
+            galPos[i * 3 + 1] = (Math.random() - 0.5) * (2.6 + radius * 0.08);
+            galPos[i * 3 + 2] = Math.sin(angle) * radius + (Math.random() - 0.5) * (1.2 + radius * 0.14);
+
+            const col = palette[i % palette.length];
+            galCol[i * 3] = col.r;
+            galCol[i * 3 + 1] = col.g;
+            galCol[i * 3 + 2] = col.b;
+        }
+        galGeo.setAttribute('position', new THREE.BufferAttribute(galPos, 3));
+        galGeo.setAttribute('color', new THREE.BufferAttribute(galCol, 3));
+        const galaxyMat = new THREE.PointsMaterial({
+            size: 1.05,
+            map: starTexture,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.68,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+        });
+        const galaxyMesh = new THREE.Points(galGeo, galaxyMat);
+        galaxyMesh.rotation.x = 0.52;
+        galaxyMesh.rotation.z = -0.22;
+        galaxyMesh.position.z = -12;
+        scene.add(galaxyMesh);
+
+        // Precessing Celestial Orbital Rings
+        const orbitalRings = [];
+        [
+            { radius: 22, color: 0xf5cba7, opacity: 0.14, rx: 1.08, ry: 0.3, rz: 0.2 },
+            { radius: 30, color: 0xfb719d, opacity: 0.11, rx: -0.92, ry: 0.4, rz: -0.35 }
+        ].forEach((cfg) => {
+            const pts = [];
+            const segments = 96;
+            for (let s = 0; s < segments; s++) {
+                const a = (s / segments) * Math.PI * 2;
+                pts.push(new THREE.Vector3(Math.cos(a) * cfg.radius, Math.sin(a) * cfg.radius, 0));
+            }
+            const rGeo = new THREE.BufferGeometry().setFromPoints(pts);
+            const rMat = new THREE.LineBasicMaterial({
+                color: cfg.color,
+                transparent: true,
+                opacity: cfg.opacity,
+                blending: THREE.AdditiveBlending
+            });
+            const ring = new THREE.LineLoop(rGeo, rMat);
+            ring.rotation.set(cfg.rx, cfg.ry, cfg.rz);
+            ring.position.z = -10;
+            orbitalRings.push(ring);
+            scene.add(ring);
+        });
+
+        // Multi-Comet Meteor Shower System
+        const meteors = [0, 1, 2].map((idx) => {
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, 0, -6.5, 3.1, 0]), 3));
+            const mat = new THREE.LineBasicMaterial({
+                color: idx % 2 === 0 ? 0xfde8d7 : 0xfda4af,
+                transparent: true,
+                opacity: 0,
+                blending: THREE.AdditiveBlending
+            });
+            const line = new THREE.Line(geo, mat);
+            scene.add(line);
+            return {
+                line,
+                mat,
+                active: false,
+                start: 0,
+                nextAt: 1.4 + idx * 2.7,
+                origin: { x: -24, y: 18, z: -16 }
+            };
+        });
 
         // Floating delicate 3D hearts
         const heartShape = new THREE.Shape();
@@ -154,9 +243,46 @@
 
             starsMesh.rotation.y = elapsed * 0.025 * motionFactor;
             starsMesh.rotation.x = elapsed * 0.012 * motionFactor;
+            starsMesh.material.opacity = 0.78 + Math.sin(elapsed * 1.1) * 0.14;
 
             bokehMesh.rotation.y = -elapsed * 0.018 * motionFactor;
             bokehMesh.rotation.z = elapsed * 0.008 * motionFactor;
+
+            warmDustMesh.rotation.y = elapsed * 0.014 * motionFactor;
+            warmDustMesh.position.y = Math.sin(elapsed * 0.35) * 1.6 * motionFactor;
+
+            galaxyMesh.rotation.y = elapsed * 0.055 * motionFactor;
+            orbitalRings[0].rotation.z += 0.0018 * motionFactor;
+            orbitalRings[1].rotation.z -= 0.0013 * motionFactor;
+
+            if (!prefersReducedMotion) {
+                meteors.forEach((m) => {
+                    if (!m.active && elapsed > m.nextAt) {
+                        m.active = true;
+                        m.start = elapsed;
+                        m.origin = {
+                            x: -32 + Math.random() * 26,
+                            y: 12 + Math.random() * 18,
+                            z: -8 - Math.random() * 20
+                        };
+                    }
+                    if (m.active) {
+                        const progress = (elapsed - m.start) / 0.9;
+                        if (progress >= 1) {
+                            m.active = false;
+                            m.mat.opacity = 0;
+                            m.nextAt = elapsed + 3.5 + Math.random() * 6.5;
+                        } else {
+                            m.line.position.set(
+                                m.origin.x + progress * 44,
+                                m.origin.y - progress * 21,
+                                m.origin.z
+                            );
+                            m.mat.opacity = Math.sin(progress * Math.PI) * 0.9;
+                        }
+                    }
+                });
+            }
 
             hearts.forEach((h) => {
                 h.rotation.y += h.userData.rotSpeed * motionFactor;
@@ -186,7 +312,7 @@
         animate();
     };
 
-    // ============ AMBIENT FLOATING PETALS ============
+    // ============ AMBIENT FLOATING PETALS & FIREFLIES ============
     window.initAmbientPetals = function initAmbientPetals(count = 14) {
         if (prefersReducedMotion) return;
         const container = document.getElementById('petalsLayer');
@@ -211,6 +337,20 @@
             petal.style.animationDuration = `${14 + Math.random() * 12}s`;
             petal.style.animationDelay = `${-Math.random() * 18}s`;
             container.appendChild(petal);
+        }
+
+        const fireflyCount = Math.max(8, Math.round(count * 0.75));
+        for (let i = 0; i < fireflyCount; i++) {
+            const orb = document.createElement('div');
+            orb.className = 'firefly-orb';
+            const size = 4 + Math.random() * 6;
+            orb.style.width = `${size}px`;
+            orb.style.height = `${size}px`;
+            orb.style.left = `${Math.random() * 100}%`;
+            orb.style.setProperty('--drift-x', `${(Math.random() - 0.5) * 140}px`);
+            orb.style.animationDuration = `${11 + Math.random() * 10}s`;
+            orb.style.animationDelay = `${-Math.random() * 14}s`;
+            container.appendChild(orb);
         }
     };
 
@@ -291,7 +431,7 @@
         };
     };
 
-    // ============ POINTER SPARKLE TRAIL & BURST ============
+    // ============ POINTER SPARKLE TRAIL, CURSOR HALO & STARBURST ============
     window.spawnSparkle = function spawnSparkle(x, y, glyphs = ['✦', '♥', '✧', '✨']) {
         if (prefersReducedMotion) return;
         const el = document.createElement('div');
@@ -306,13 +446,85 @@
         setTimeout(() => el.remove(), 1150);
     };
 
+    window.spawnCelestialRipple = function spawnCelestialRipple(x, y) {
+        if (prefersReducedMotion) return;
+        const ripple = document.createElement('div');
+        ripple.className = 'celestial-ripple';
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 880);
+    };
+
+    window.spawnStarburst = function spawnStarburst(x, y, count = 18, glyphs = ['✦', '✧', '♥', '✨', '💫']) {
+        if (prefersReducedMotion) return;
+        const colors = ['#fde8d7', '#fb719d', '#f5cba7', '#c084fc', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+            const mote = document.createElement('div');
+            mote.className = 'starburst-mote';
+            mote.textContent = glyphs[i % glyphs.length];
+            mote.style.left = `${x}px`;
+            mote.style.top = `${y}px`;
+            mote.style.fontSize = `${11 + Math.random() * 14}px`;
+            mote.style.color = colors[i % colors.length];
+            mote.style.textShadow = '0 0 14px rgba(251, 113, 157, 0.85)';
+            document.body.appendChild(mote);
+
+            requestAnimationFrame(() => {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+                const dist = 55 + Math.random() * 130;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist;
+                mote.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(0.15) rotate(${(Math.random() - 0.5) * 320}deg)`;
+                mote.style.opacity = '0';
+            });
+            setTimeout(() => mote.remove(), 1150);
+        }
+    };
+
     window.initPointerTrail = function initPointerTrail() {
         if (prefersReducedMotion) return;
+
+        // Smooth ambient aurora cursor halo for desktop mouse
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            const halo = document.createElement('div');
+            halo.className = 'cursor-halo';
+            document.body.appendChild(halo);
+
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let curX = mouseX;
+            let curY = mouseY;
+            let haloActive = false;
+
+            document.addEventListener('pointermove', (e) => {
+                if (e.pointerType !== 'mouse') return;
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                if (!haloActive) {
+                    haloActive = true;
+                    halo.classList.add('active');
+                }
+            }, { passive: true });
+
+            document.addEventListener('pointerleave', () => {
+                haloActive = false;
+                halo.classList.remove('active');
+            });
+
+            (function updateHalo() {
+                curX += (mouseX - curX) * 0.12;
+                curY += (mouseY - curY) * 0.12;
+                halo.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+                requestAnimationFrame(updateHalo);
+            })();
+        }
+
         let lastTime = 0;
         document.addEventListener('pointermove', (e) => {
             const now = performance.now();
-            if (now - lastTime < 95) return;
-            if (Math.random() > 0.55) {
+            if (now - lastTime < 85) return;
+            if (Math.random() > 0.48) {
                 lastTime = now;
                 window.spawnSparkle(e.clientX, e.clientY);
             }
